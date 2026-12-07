@@ -1,0 +1,154 @@
+/* =========================================================
+   ORBIT THEME TOKENS
+   Dark keeps the original GitHub-style palette.
+   Light is a cool, quiet counterpart (same hues, darker
+   values so text and accents keep their contrast).
+   The active theme is set on <html data-theme="...">.
+========================================================= */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* surfaces */
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-2: #21262d;
+  --surface-hover: #1b2128;
+  --surface-inset: #111820;
+
+  /* lines */
+  --border: #30363d;
+  --border-strong: #484f58;
+
+  /* text */
+  --text: #f0f6fc;
+  --text-soft: #c9d1d9;
+  --text-muted: #8b949e;
+  --text-subtle: #6e7681;
+  --text-faint: #484f58;
+  --on-accent: #ffffff;
+
+  /* accent */
+  --accent: #58a6ff;
+  --accent-hover: #79c0ff;
+  --accent-emphasis: #388bfd;
+
+  /* status colors */
+  --green: #3fb950;
+  --green-btn: #238636;
+  --green-btn-hover: #2ea043;
+  --green-deep: #14532d;
+  --avatar-end: #0d1117;
+  --red: #f85149;
+  --red-btn: #da3633;
+  --red-soft: #ff7b72;
+  --purple: #a371f7;
+  --purple-soft: #d2a8ff;
+  --purple-btn: #8957e5;
+  --yellow: #d29922;
+  --yellow-soft: #e3b341;
+  --orange: #f78166;
+
+  /* rgb triplets for translucent tints: rgba(var(--accent-rgb), .1) */
+  --accent-rgb: 88, 166, 255;
+  --accent-emphasis-rgb: 56, 139, 253;
+  --green-rgb: 63, 185, 80;
+  --green-btn-rgb: 35, 134, 54;
+  --red-rgb: 248, 81, 73;
+  --red-btn-rgb: 218, 54, 51;
+  --purple-rgb: 163, 113, 247;
+  --purple-btn-rgb: 137, 87, 229;
+  --yellow-rgb: 210, 153, 34;
+  --fg-rgb: 240, 246, 252;
+  --muted-rgb: 139, 148, 158;
+  --border-rgb: 48, 54, 61;
+  --bg-rgb: 13, 17, 23;
+  --surface-rgb: 22, 27, 34;
+  --scrim-rgb: 1, 4, 9;
+  --shadow-rgb: 0, 0, 0;
+  --shadow-k: 1;
+
+  /* profile banner */
+  --banner-1: #101d2a;
+  --banner-2: #102d2b;
+  --banner-3: #17213b;
+
+  /* home hero (night sky) */
+  --hero-bg-1: #0b1424;
+  --hero-bg-2: #080d18;
+  --hero-glow-rgb: 88, 166, 255;
+  --hero-veil-rgb: 8, 13, 24;
+  --input-bg: #0d1117;
+  --glass: rgba(22, 27, 34, 0.62);
+  --glass-border: rgba(240, 246, 252, 0.1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #eef2f7;
+  --surface-hover: #f3f6fa;
+  --surface-inset: #f6f8fb;
+
+  --border: #d6dde6;
+  --border-strong: #b3bdca;
+
+  --text: #1b2430;
+  --text-soft: #3a4656;
+  --text-muted: #566272;
+  --text-subtle: #697686;
+  --text-faint: #98a3b1;
+  --on-accent: #ffffff;
+
+  --accent: #0969da;
+  --accent-hover: #0550ae;
+  --accent-emphasis: #0969da;
+
+  --green: #1a7f37;
+  --green-btn: #1f883d;
+  --green-btn-hover: #1a7f37;
+  --green-deep: #145c2c;
+  --avatar-end: #0f3d20;
+  --red: #cf222e;
+  --red-btn: #cf222e;
+  --red-soft: #a40e26;
+  --purple: #8250df;
+  --purple-soft: #6639ba;
+  --purple-btn: #8250df;
+  --yellow: #9a6700;
+  --yellow-soft: #7d4e00;
+  --orange: #bc4c00;
+
+  --accent-rgb: 9, 105, 218;
+  --accent-emphasis-rgb: 9, 105, 218;
+  --green-rgb: 26, 127, 55;
+  --green-btn-rgb: 31, 136, 61;
+  --red-rgb: 207, 34, 46;
+  --red-btn-rgb: 207, 34, 46;
+  --purple-rgb: 130, 80, 223;
+  --purple-btn-rgb: 130, 80, 223;
+  --yellow-rgb: 154, 103, 0;
+  --fg-rgb: 27, 36, 48;
+  --muted-rgb: 86, 98, 114;
+  --border-rgb: 214, 221, 230;
+  --bg-rgb: 246, 248, 251;
+  --surface-rgb: 255, 255, 255;
+  --scrim-rgb: 27, 36, 48;
+  --shadow-rgb: 27, 36, 48;
+  --shadow-k: 0.32;
+
+  --banner-1: #dbe9fb;
+  --banner-2: #d6f0e2;
+  --banner-3: #e4dcf8;
+
+  --hero-bg-1: #eaf1fc;
+  --hero-bg-2: #f6f8fb;
+  --hero-glow-rgb: 9, 105, 218;
+  --hero-veil-rgb: 240, 245, 252;
+  --input-bg: #ffffff;
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(27, 36, 48, 0.1);
+}

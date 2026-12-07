@@ -1,0 +1,344 @@
+.dashboard {
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* DASHBOARD SECTIONS */
+
+.dashboard-section {
+  color: var(--text);
+}
+
+.section-title {
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.section-heading {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* REPOSITORY CARD */
+
+.github-repo-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+
+  color: var(--text);
+
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.github-repo-card:hover {
+  border-color: var(--text-muted);
+
+  box-shadow: 0 4px 12px rgba(var(--shadow-rgb), calc(0.25 * var(--shadow-k)));
+
+  transform: translateY(-1px);
+}
+
+/* REPOSITORY LINK */
+
+.repo-link {
+  text-decoration: none;
+}
+
+.repo-title {
+  color: var(--accent);
+
+  font-size: 16px;
+  font-weight: 600;
+
+  transition: color 0.15s ease;
+}
+
+.repo-title:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+/* REPOSITORY DESCRIPTION */
+
+.repo-description {
+  color: var(--text-muted);
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* REPOSITORY ICON */
+
+.repo-icon {
+  width: 30px;
+  height: 30px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+
+  color: var(--text);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.repo-icon-large {
+  width: 38px;
+  height: 38px;
+
+  font-size: 14px;
+}
+
+/* PUBLIC / PRIVATE BADGE */
+
+.public-badge {
+  color: var(--text-muted);
+
+  background-color: transparent;
+
+  border: 1px solid var(--border);
+
+  border-radius: 20px;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  padding: 4px 8px;
+}
+
+/* REPOSITORY CARD FOOTER */
+
+.repo-card-footer {
+  border-top: 1px solid var(--surface-2);
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.github-badge {
+  background-color: var(--surface-2);
+
+  color: var(--text-muted);
+
+  border: 1px solid var(--border);
+
+  font-weight: 500;
+
+  padding: 5px 9px;
+}
+
+/* SUGGESTED REPOSITORIES */
+
+.github-list-item {
+  background-color: transparent !important;
+
+  border: none !important;
+
+  border-bottom: 1px solid var(--surface-2) !important;
+
+  color: var(--text);
+
+  padding-top: 10px;
+  padding-bottom: 10px;
+
+  transition:
+    background-color 0.15s ease,
+    padding-left 0.15s ease;
+}
+
+.github-list-item:last-child {
+  border-bottom: none !important;
+}
+
+.github-list-item:hover {
+  background-color: var(--surface) !important;
+
+  border-radius: 6px;
+
+  padding-left: 6px !important;
+}
+
+/* REPOSITORY NAME */
+
+.repo-name {
+  color: var(--text);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: color 0.15s ease;
+}
+
+.github-list-item:hover .repo-name {
+  color: var(--accent);
+}
+
+/* EVENTS */
+
+.github-event-card {
+  background-color: var(--surface);
+
+  border: 1px solid var(--border);
+
+  border-radius: 6px;
+
+  color: var(--text);
+
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.github-event-card:hover {
+  border-color: var(--border-strong);
+
+  background-color: var(--surface-hover);
+}
+
+.github-empty-card {
+  background-color: var(--surface);
+
+  border: 1px solid var(--border);
+
+  border-radius: 6px;
+
+  color: var(--text);
+}
+
+.empty-icon {
+  font-size: 28px;
+}
+
+.min-width-0 {
+  min-width: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .dashboard .container-fluid {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  .github-repo-card:hover {
+    transform: none;
+  }
+}
+
+/* STAR REPOSITORY BUTTON */
+
+.repo-star-button {
+  width: 32px;
+  height: 32px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--text-muted);
+
+  background-color: transparent;
+
+  border: 1px solid var(--border);
+  border-radius: 6px;
+
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.repo-star-button svg {
+  font-size: 19px;
+}
+
+.repo-star-button:hover {
+  color: var(--yellow-soft);
+  background-color: var(--surface-2);
+  border-color: var(--text-muted);
+}
+
+.repo-star-button:active {
+  transform: scale(0.95);
+}
+
+.repo-status-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+
+  display: inline-block;
+
+  border-radius: 50%;
+
+  opacity: 0.85;
+}
+
+.status-green {
+  background-color: var(--green);
+}
+
+.status-yellow {
+  background-color: var(--yellow);
+}
+
+.status-red {
+  background-color: var(--red);
+}
+
+/* EMPTY STATE TITLE (was Bootstrap's fixed-white .text-light) */
+
+.empty-title {
+  color: var(--text);
+}
+
+/* the three dashboard columns settle in one after another */
+
+.dashboard-content > * {
+  animation: dashboardRise 0.65s var(--ease-out) backwards;
+}
+
+.dashboard-content > *:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.dashboard-content > *:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+@keyframes dashboardRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}

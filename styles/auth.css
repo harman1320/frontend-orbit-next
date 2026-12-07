@@ -1,0 +1,87 @@
+.auth-page {
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(
+      ellipse 60% 42% at 50% 0%,
+      rgba(var(--accent-rgb), 0.1),
+      transparent 70%
+    ),
+    var(--bg);
+}
+
+.login-page-logo {
+  height: 3rem;
+  width: 3rem;
+}
+
+.login-signup-div {
+  font-size: 0.9rem !important;
+  color: var(--text-muted);
+}
+
+/* staged entrance for the form */
+.login-container > *,
+.login-container form > * {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: authRise 0.7s var(--ease-out) forwards;
+}
+
+.login-container > *:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.login-container > *:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.login-container > *:nth-child(3) {
+  animation-delay: 0.45s;
+}
+
+.login-container form > *:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.login-container form > *:nth-child(2) {
+  animation-delay: 0.28s;
+}
+
+.login-container form > *:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+.login-container form > *:nth-child(4) {
+  animation-delay: 0.44s;
+}
+
+@keyframes authRise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.form-label {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.form-control {
+  background-color: var(--input-bg) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+.form-control:focus {
+  background-color: var(--input-bg) !important;
+  color: var(--text) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 0.25rem rgba(var(--accent-rgb), 0.22) !important;
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+}

@@ -1,0 +1,586 @@
+
+/* =========================================
+   ORBIT - UPDATE PROFILE
+========================================= */
+
+.update-profile-page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 60px;
+  background:
+    radial-gradient(ellipse at 15% 5%, rgba(var(--accent-emphasis-rgb), 0.09), transparent 35%),
+    radial-gradient(ellipse at 90% 55%, rgba(var(--purple-btn-rgb), 0.07), transparent 35%),
+    var(--bg);
+  color: var(--text);
+}
+
+.update-profile-container {
+  width: min(1050px, calc(100% - 40px));
+  margin: 45px auto 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.update-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  margin-bottom: 25px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(var(--surface-rgb), 0.8);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.update-back-button svg {
+  font-size: 18px;
+  transition: transform 0.25s ease;
+}
+
+.update-back-button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.update-back-button:hover svg {
+  transform: translateX(-4px);
+}
+
+/* =========================================
+   MAIN CARD
+========================================= */
+
+.update-profile-card {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: rgba(var(--surface-rgb), 0.94);
+  box-shadow: 0 25px 70px rgba(var(--shadow-rgb), calc(0.3 * var(--shadow-k)));
+  animation: updateCardAppear 0.55s ease both;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.update-profile-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 38px 42px;
+  overflow: hidden;
+  background:
+    linear-gradient(115deg, rgba(var(--accent-emphasis-rgb), 0.15), transparent 65%),
+    var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.update-profile-header::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  right: -65px;
+  top: -145px;
+  border: 1px solid rgba(var(--accent-rgb), 0.12);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 25px rgba(var(--accent-rgb), 0.025),
+    0 0 0 55px rgba(var(--accent-rgb), 0.02);
+  pointer-events: none;
+}
+
+.update-header-icon {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    rgba(var(--accent-emphasis-rgb), 0.22),
+    rgba(var(--accent-emphasis-rgb), 0.07)
+  );
+  color: var(--accent);
+  box-shadow: 0 8px 25px rgba(var(--accent-emphasis-rgb), 0.1);
+}
+
+.update-header-icon svg {
+  font-size: 42px;
+}
+
+.update-profile-header > div:last-child {
+  position: relative;
+  z-index: 1;
+}
+
+.update-eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.update-profile-header h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(23px, 3vw, 30px);
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.update-header-description {
+  max-width: 500px;
+  margin: 9px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   FORM LAYOUT
+========================================= */
+
+.update-profile-card form {
+  padding: 35px 42px 40px;
+}
+
+.update-divider {
+  height: 1px;
+  margin: 30px 0;
+  background: linear-gradient(
+    90deg,
+    var(--border),
+    rgba(var(--border-rgb), 0.25)
+  );
+}
+
+.update-section-heading {
+  margin-bottom: 22px;
+}
+
+.update-section-heading h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.update-section-heading p {
+  margin: 7px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   INPUT FIELDS
+========================================= */
+
+.update-form-group {
+  margin-bottom: 23px;
+}
+
+.update-form-group label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.2px;
+}
+
+.update-input-wrapper {
+  min-height: 51px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.update-input-wrapper:focus-within {
+  border-color: var(--accent-emphasis);
+  background: var(--surface-inset);
+  box-shadow: 0 0 0 3px rgba(var(--accent-emphasis-rgb), 0.13);
+}
+
+.update-input-wrapper > svg {
+  flex-shrink: 0;
+  color: var(--text-subtle);
+  font-size: 20px;
+  transition: color 0.2s ease;
+}
+
+.update-input-wrapper:focus-within > svg {
+  color: var(--accent);
+}
+
+.update-input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0;
+  outline: none;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.update-input-wrapper input::placeholder {
+  color: var(--text-faint);
+}
+
+.update-input-wrapper input:disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.update-disabled-input {
+  border-style: dashed;
+  background: rgba(var(--bg-rgb), 0.55);
+}
+
+.update-readonly-label {
+  flex-shrink: 0;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.update-form-group small {
+  display: block;
+  margin-top: 8px;
+  color: var(--text-subtle);
+  font-size: 11px;
+}
+
+/* =========================================
+   PASSWORD VISIBILITY BUTTON
+========================================= */
+
+.update-password-toggle {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-subtle);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.update-password-toggle:hover {
+  background: var(--surface-2);
+  color: var(--accent);
+}
+
+.update-password-toggle svg {
+  font-size: 19px;
+}
+
+/* =========================================
+   SECURITY PANEL
+========================================= */
+
+.update-security-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-top: 30px;
+  padding: 16px 18px;
+  border: 1px solid rgba(var(--green-rgb), 0.22);
+  border-radius: 10px;
+  background: linear-gradient(
+    110deg,
+    rgba(var(--green-btn-rgb), 0.1),
+    rgba(var(--green-btn-rgb), 0.025)
+  );
+}
+
+.update-security-note svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--green);
+  font-size: 21px;
+}
+
+.update-security-note p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.update-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 25px;
+  border-top: 1px solid var(--border);
+}
+
+.update-cancel-button,
+.update-save-button {
+  min-height: 43px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.update-cancel-button {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-soft);
+}
+
+.update-cancel-button:hover:not(:disabled) {
+  border-color: var(--text-muted);
+  background: var(--border);
+}
+
+.update-save-button {
+  border: 1px solid var(--green-btn);
+  background: linear-gradient(135deg, var(--green-btn), var(--green-btn-hover));
+  color: #ffffff;
+  box-shadow: 0 5px 15px rgba(var(--green-btn-rgb), 0.15);
+}
+
+.update-save-button:hover:not(:disabled) {
+  border-color: var(--green);
+  background: linear-gradient(135deg, var(--green-btn-hover), var(--green));
+  box-shadow: 0 7px 20px rgba(var(--green-btn-rgb), 0.25);
+  transform: translateY(-2px);
+}
+
+.update-save-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.update-save-button svg {
+  font-size: 17px;
+}
+
+.update-save-button:disabled,
+.update-cancel-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   LOADING STATES
+========================================= */
+
+.update-button-spinner,
+.update-profile-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: updateSpin 0.7s linear infinite;
+}
+
+.update-profile-loading {
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.update-profile-spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.update-profile-footer {
+  margin-top: 28px;
+  color: var(--text-subtle);
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.2px;
+}
+
+.update-profile-footer span {
+  color: var(--text-soft);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes updateSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes updateCardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+  .update-profile-container {
+    width: calc(100% - 30px);
+    margin-top: 28px;
+  }
+
+  .update-profile-header {
+    padding: 28px 25px;
+  }
+
+  .update-profile-card form {
+    padding: 28px 25px 32px;
+  }
+
+  .update-header-icon {
+    width: 62px;
+    height: 62px;
+    border-radius: 16px;
+  }
+
+  .update-header-icon svg {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 520px) {
+  .update-profile-container {
+    width: calc(100% - 22px);
+    margin-top: 20px;
+  }
+
+  .update-profile-header {
+    align-items: flex-start;
+    gap: 14px;
+    padding: 25px 18px;
+  }
+
+  .update-header-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+
+  .update-header-icon svg {
+    font-size: 27px;
+  }
+
+  .update-profile-header h1 {
+    font-size: 21px;
+  }
+
+  .update-header-description {
+    font-size: 11px;
+  }
+
+  .update-profile-card form {
+    padding: 25px 18px 28px;
+  }
+
+  .update-section-heading h2 {
+    font-size: 15px;
+  }
+
+  .update-input-wrapper {
+    min-height: 48px;
+    padding: 0 12px;
+  }
+
+  .update-input-wrapper input {
+    font-size: 12px;
+  }
+
+  .update-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .update-cancel-button,
+  .update-save-button {
+    width: 100%;
+    min-height: 45px;
+  }
+
+  .update-profile-footer {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .update-profile-card,
+  .update-profile-page *,
+  .update-profile-page *::before,
+  .update-profile-page *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,503 @@
+
+.delete-profile-page {
+  min-height: 100vh;
+  padding-bottom: 55px;
+  background:
+    radial-gradient(ellipse at 15% 5%, rgba(var(--red-rgb), 0.08), transparent 36%),
+    radial-gradient(ellipse at 90% 70%, rgba(var(--red-btn-rgb), 0.05), transparent 35%),
+    var(--bg);
+  color: var(--text);
+}
+
+.delete-profile-container {
+  width: min(820px, calc(100% - 32px));
+  margin: 42px auto 0;
+}
+
+/* Back button */
+
+.delete-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  margin-bottom: 23px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.delete-back-button svg {
+  font-size: 18px;
+}
+
+.delete-back-button:hover {
+  border-color: var(--text-muted);
+  color: var(--text);
+  transform: translateX(-3px);
+}
+
+/* Main card */
+
+.delete-profile-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+  box-shadow: 0 25px 65px rgba(var(--shadow-rgb), calc(0.28 * var(--shadow-k)));
+  animation: deleteCardEnter 0.45s ease both;
+}
+
+/* Header */
+
+.delete-card-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 34px 38px;
+  border-bottom: 1px solid var(--border);
+  background:
+    linear-gradient(110deg, rgba(var(--red-rgb), 0.1), transparent 75%),
+    var(--surface);
+}
+
+.delete-icon-wrap {
+  width: 66px;
+  height: 66px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(var(--red-rgb), 0.3);
+  border-radius: 17px;
+  background: rgba(var(--red-rgb), 0.1);
+  color: var(--red);
+}
+
+.delete-icon-wrap svg {
+  font-size: 36px;
+}
+
+.delete-eyebrow {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.delete-card-header h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 750;
+  letter-spacing: -0.6px;
+}
+
+.delete-card-header p {
+  max-width: 520px;
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Warning panel */
+
+.delete-warning-panel {
+  display: flex;
+  gap: 14px;
+  margin: 28px 34px;
+  padding: 18px;
+  border: 1px solid rgba(var(--red-rgb), 0.28);
+  border-radius: 10px;
+  background: linear-gradient(
+    110deg,
+    rgba(var(--red-rgb), 0.1),
+    rgba(var(--red-rgb), 0.035)
+  );
+}
+
+.delete-warning-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: rgba(var(--red-rgb), 0.12);
+  color: var(--red);
+}
+
+.delete-warning-icon svg {
+  font-size: 22px;
+}
+
+.delete-warning-panel h2 {
+  margin: 1px 0 6px;
+  color: var(--red-soft);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.delete-warning-panel p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+/* Consequences */
+
+.delete-consequences {
+  padding: 0 38px;
+}
+
+.delete-consequences h2 {
+  margin: 0 0 17px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.delete-consequence-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 13px 0;
+}
+
+.delete-consequence-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 9px rgba(var(--red-rgb), 0.3);
+}
+
+.delete-consequence-item p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Divider */
+
+.delete-divider {
+  height: 1px;
+  margin: 29px 0;
+  background: var(--border);
+}
+
+/* Form */
+
+.delete-profile-card form {
+  padding: 0 38px 35px;
+}
+
+.delete-form-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.delete-form-heading > svg {
+  color: var(--text-muted);
+  font-size: 25px;
+}
+
+.delete-form-heading h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.delete-form-heading p {
+  margin: 5px 0 0;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.delete-form-group {
+  margin-bottom: 21px;
+}
+
+.delete-form-group label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.delete-form-group label strong {
+  color: var(--red-soft);
+  letter-spacing: 0.7px;
+}
+
+/* Inputs */
+
+.delete-input-wrapper,
+.delete-confirmation-input {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  transition: 0.2s ease;
+  box-sizing: border-box;
+}
+
+.delete-input-wrapper:focus-within,
+.delete-confirmation-input:focus {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(var(--red-rgb), 0.1);
+}
+
+.delete-input-wrapper > svg {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: 19px;
+}
+
+.delete-input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.delete-input-wrapper input::placeholder,
+.delete-confirmation-input::placeholder {
+  color: var(--text-faint);
+}
+
+.delete-confirmation-input {
+  display: block;
+  height: 48px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.delete-password-toggle {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.delete-password-toggle:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.delete-password-toggle svg {
+  font-size: 19px;
+}
+
+/* Action buttons */
+
+.delete-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 11px;
+  padding-top: 23px;
+  margin-top: 27px;
+  border-top: 1px solid var(--border);
+}
+
+.delete-cancel-button,
+.delete-submit-button {
+  min-height: 43px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 17px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.delete-cancel-button {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-soft);
+}
+
+.delete-cancel-button:hover:not(:disabled) {
+  border-color: var(--text-muted);
+  background: var(--border);
+}
+
+.delete-submit-button {
+  border: 1px solid var(--red-btn);
+  background: var(--red-btn);
+  color: #ffffff;
+}
+
+.delete-submit-button:hover:not(:disabled) {
+  border-color: var(--red);
+  background: var(--red);
+  box-shadow: 0 5px 18px rgba(var(--red-rgb), 0.2);
+  transform: translateY(-2px);
+}
+
+.delete-submit-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.delete-submit-button:disabled,
+.delete-cancel-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.delete-submit-button svg {
+  font-size: 18px;
+}
+
+/* Loading */
+
+.delete-spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: deleteSpin 0.7s linear infinite;
+}
+
+/* Footer */
+
+.delete-profile-footer {
+  margin-top: 25px;
+  color: var(--text-subtle);
+  text-align: center;
+  font-size: 11px;
+}
+
+.delete-profile-footer span {
+  color: var(--text-soft);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* Animations */
+
+@keyframes deleteSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes deleteCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .delete-profile-container {
+    width: calc(100% - 22px);
+    margin-top: 22px;
+  }
+
+  .delete-card-header {
+    align-items: flex-start;
+    gap: 13px;
+    padding: 25px 18px;
+  }
+
+  .delete-icon-wrap {
+    width: 49px;
+    height: 49px;
+    border-radius: 12px;
+  }
+
+  .delete-icon-wrap svg {
+    font-size: 27px;
+  }
+
+  .delete-card-header h1 {
+    font-size: 21px;
+  }
+
+  .delete-card-header p {
+    font-size: 11px;
+  }
+
+  .delete-warning-panel {
+    gap: 10px;
+    margin: 21px 17px;
+    padding: 14px;
+  }
+
+  .delete-warning-panel p {
+    font-size: 11px;
+  }
+
+  .delete-consequences {
+    padding: 0 19px;
+  }
+
+  .delete-profile-card form {
+    padding: 0 18px 25px;
+  }
+
+  .delete-actions {
+    flex-direction: column-reverse;
+  }
+
+  .delete-cancel-button,
+  .delete-submit-button {
+    width: 100%;
+    min-height: 45px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .delete-profile-page *,
+  .delete-profile-page *::before,
+  .delete-profile-page *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

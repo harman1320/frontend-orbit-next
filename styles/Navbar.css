@@ -1,0 +1,625 @@
+
+/* =========================================
+   MAIN NAVBAR
+========================================= */
+
+.orbit-navbar {
+  height: 64px;
+  min-height: 64px;
+  width: 100%;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 1000;
+}
+
+/* IMPORTANT: Horizontal alignment of all Navbar sections */
+
+.orbit-navbar .navbar-container {
+  height: 100%;
+  width: 100%;
+  padding: 0 24px;
+  margin: 0;
+
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+/* =========================================
+   LEFT SECTION: LOGO
+========================================= */
+
+.orbit-navbar .navbar-logo {
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.orbit-navbar .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+
+  color: var(--text);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.orbit-navbar .navbar-brand:hover {
+  color: var(--text);
+}
+
+.orbit-navbar .logo {
+  display: block !important;
+  width: 32px !important;
+  height: 32px !important;
+  max-width: 32px;
+  max-height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 50%;
+  transition: box-shadow 0.2s ease;
+}
+
+.orbit-navbar .logo:hover {
+  box-shadow: 0 0 8px rgba(var(--fg-rgb), 0.35);
+}
+
+.navbar-dashboard-text {
+  white-space: nowrap;
+}
+
+/* =========================================
+   CENTER SECTION: SEARCH
+========================================= */
+
+.orbit-navbar .navbar-search {
+  position: relative;
+  flex: 0 1 360px;
+  width: 360px;
+  max-width: 360px;
+  min-width: 220px;
+  margin: 0 20px;
+  z-index: 1100;
+}
+
+.navbar-search-group {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+  height: 36px;
+}
+
+.orbit-navbar .search-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 9px;
+  color: var(--text-muted);
+  background-color: var(--bg);
+
+  border: 1px solid var(--border);
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+}
+
+.orbit-navbar .search-icon svg {
+  font-size: 19px;
+}
+
+.orbit-navbar .search-input {
+  min-width: 0;
+  height: 36px;
+
+  color: var(--text);
+  background-color: var(--bg);
+
+  border: 1px solid var(--border);
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+
+  font-size: 13px;
+  padding: 0 9px 0 3px;
+
+  box-shadow: none;
+}
+
+.orbit-navbar .search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.orbit-navbar .search-input:focus {
+  color: var(--text);
+  background-color: var(--bg);
+  border-color: var(--accent);
+  box-shadow: none;
+  outline: none;
+}
+
+.orbit-navbar .search-clear-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  color: var(--text-muted);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.orbit-navbar .search-clear-button:hover {
+  color: var(--text);
+}
+
+.orbit-navbar .search-clear-button svg {
+  font-size: 17px;
+}
+
+/* =========================================
+   SEARCH RESULTS DROPDOWN
+========================================= */
+
+.repo-search-dropdown {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 0;
+
+  width: 100%;
+  min-width: 320px;
+  max-height: 420px;
+  overflow-y: auto;
+
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  box-shadow: 0 12px 32px rgba(var(--shadow-rgb), calc(0.45 * var(--shadow-k)));
+
+  animation: searchDropdownIn 0.18s ease-out;
+  z-index: 1200;
+}
+
+@keyframes searchDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.search-dropdown-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 12px 14px;
+
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.search-result-count {
+  padding: 2px 8px;
+  color: var(--text-soft);
+  background-color: var(--surface-2);
+  border-radius: 12px;
+  font-size: 11px;
+}
+
+.search-results-list {
+  padding: 5px;
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  width: 100%;
+  padding: 11px 9px;
+
+  color: var(--text);
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.search-result-item:hover {
+  background-color: var(--surface-2);
+}
+
+.search-result-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+
+  color: var(--accent);
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.search-result-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-result-title {
+  overflow: hidden;
+
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-result-owner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  margin-top: 4px;
+
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.search-result-dot {
+  color: var(--text-faint);
+}
+
+.search-result-description {
+  overflow: hidden;
+
+  margin: 5px 0 0;
+
+  color: var(--text-muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-result-visibility {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  color: var(--text-muted);
+}
+
+.search-result-visibility svg {
+  font-size: 16px;
+}
+
+.search-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 85px;
+  padding: 15px;
+
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.search-spinner {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+
+  animation: searchSpin 0.7s linear infinite;
+}
+
+@keyframes searchSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.search-dropdown-footer {
+  padding: 9px 13px;
+
+  color: var(--text-subtle);
+  background-color: var(--bg);
+  border-top: 1px solid var(--border);
+
+  font-size: 11px;
+}
+
+/* =========================================
+   RIGHT SECTION
+========================================= */
+
+.orbit-navbar .navbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+
+  flex: 1 1 0;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.orbit-navbar .navbar-create-repo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================================
+   CREATE REPOSITORY BUTTON
+========================================= */
+
+.orbit-navbar .navbar-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+
+  color: var(--text-muted);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+
+  text-decoration: none;
+
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.orbit-navbar .navbar-icon svg {
+  font-size: 20px;
+}
+
+.orbit-navbar .navbar-icon:hover {
+  color: var(--text);
+  border-color: var(--text-muted);
+  background-color: var(--surface);
+}
+
+/* =========================================
+   PROFILE BUTTON
+========================================= */
+
+.orbit-navbar .navbar-profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.orbit-navbar .profile-button {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+
+  cursor: pointer;
+}
+
+.orbit-navbar .profile-pic {
+  display: block !important;
+
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px;
+  min-height: 32px;
+  max-width: 32px;
+  max-height: 32px;
+
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.orbit-navbar .profile-pic:hover {
+  border-color: var(--text-muted);
+  box-shadow: 0 0 8px rgba(var(--fg-rgb), 0.25);
+}
+
+/* =========================================
+   PROFILE DROPDOWN
+========================================= */
+
+.orbit-navbar .profile-dropdown {
+  position: absolute;
+
+  width: 260px;
+  padding: 6px;
+  margin-top: 8px !important;
+
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+
+  box-shadow: 0 8px 24px rgba(var(--shadow-rgb), calc(0.35 * var(--shadow-k)));
+}
+
+.orbit-navbar .profile-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 8px;
+}
+
+.orbit-navbar .dropdown-profile-pic {
+  display: block !important;
+
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px;
+  max-width: 36px;
+  max-height: 36px;
+
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.profile-header-info {
+  min-width: 0;
+}
+
+.orbit-navbar .profile-header strong {
+  display: block;
+  overflow: hidden;
+
+  color: var(--text);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.orbit-navbar .profile-name {
+  margin-top: 2px;
+
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.orbit-navbar .profile-dropdown .dropdown-item {
+  padding: 8px;
+
+  color: var(--text);
+  border-radius: 6px;
+
+  font-size: 14px;
+}
+
+.orbit-navbar .profile-dropdown .dropdown-item:hover,
+.orbit-navbar .profile-dropdown .dropdown-item:focus {
+  color: var(--text);
+  background-color: var(--surface-2);
+}
+
+.orbit-navbar .profile-dropdown .dropdown-divider {
+  border-color: var(--border);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .orbit-navbar .navbar-container {
+    padding: 0 12px;
+  }
+
+  .orbit-navbar .navbar-search {
+    flex: 0 1 280px;
+    min-width: 150px;
+    margin: 0 10px;
+  }
+
+  .navbar-dashboard-text {
+    font-size: 14px;
+  }
+
+  .orbit-navbar .navbar-right {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .orbit-navbar {
+    height: 60px;
+    min-height: 60px;
+  }
+
+  .orbit-navbar .navbar-container {
+    padding: 0 9px;
+  }
+
+  .orbit-navbar .navbar-search {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0 8px;
+  }
+
+  .orbit-navbar .search-input {
+    font-size: 11px;
+  }
+
+  .orbit-navbar .navbar-brand {
+    gap: 6px;
+  }
+
+  .orbit-navbar .logo {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  .navbar-dashboard-text {
+    display: none;
+  }
+
+  .orbit-navbar .navbar-right {
+    gap: 7px;
+  }
+
+  .repo-search-dropdown {
+    min-width: min(320px, 90vw);
+    left: auto;
+    right: -90px;
+  }
+}

@@ -1,0 +1,72 @@
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  flex-shrink: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--text);
+  background-color: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+.theme-icon {
+  position: absolute;
+  transition:
+    transform 0.6s var(--ease-out),
+    opacity 0.35s ease;
+}
+
+/* dark: show the moon */
+.theme-icon-sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+
+.theme-icon-moon {
+  opacity: 1;
+  transform: none;
+}
+
+/* light: show the sun */
+:root[data-theme="light"] .theme-icon-sun {
+  opacity: 1;
+  transform: none;
+}
+
+:root[data-theme="light"] .theme-icon-moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.4);
+}
+
+/* inside the signed-in navbar it matches the other 34px icon buttons */
+.orbit-navbar .theme-toggle {
+  width: 34px;
+  height: 34px;
+  background-color: var(--bg);
+  border-radius: 6px;
+}
+
+.orbit-navbar .theme-toggle:hover {
+  background-color: var(--surface);
+  border-color: var(--text-muted);
+}
+
+/* the white logo mark needs to turn dark on light backgrounds */
+:root[data-theme="light"] .orbit-home-logo,
+:root[data-theme="light"] .orbit-footer-logo,
+:root[data-theme="light"] .login-page-logo,
+:root[data-theme="light"] .orbit-navbar .logo {
+  filter: invert(1);
+}

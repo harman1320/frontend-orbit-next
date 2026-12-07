@@ -1,0 +1,60 @@
+.orbit-footer {
+  padding: 32px 0 20px;
+
+  background-color: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+.orbit-footer-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.orbit-footer-brand {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.orbit-footer-text {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.orbit-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.orbit-footer-link {
+  color: var(--text-muted);
+
+  font-size: 12px;
+  text-decoration: none;
+
+  transition: color 0.15s ease;
+}
+
+.orbit-footer-link:hover {
+  color: var(--accent);
+}
+
+.orbit-footer-bottom {
+  margin-top: 22px;
+  padding-top: 18px;
+
+  color: var(--text-faint);
+
+  border-top: 1px solid var(--surface-2);
+
+  text-align: center;
+  font-size: 11px;
+}
+
+@media (max-width: 575.98px) {
+  .orbit-footer-links {
+    gap: 12px;
+  }
+}
